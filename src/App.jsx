@@ -1,5 +1,6 @@
 import { profile, skills, experience, certifications, education } from './data.js'
 import Icon from './Icon.jsx'
+import Highlights, { Intro } from './Highlights.jsx'
 
 const links = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/jegjimenez/' },
@@ -16,9 +17,11 @@ const Section = ({ id, title, children }) => (
 export default function App() {
   return (
     <>
+      <Intro />
       <nav>
         <a href="#top">JEJ</a>
         <span>
+          <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
@@ -38,6 +41,8 @@ export default function App() {
             ))}
           </p>
         </header>
+
+        <Highlights />
 
         <Section id="experience" title="Experience">
           <ol>
