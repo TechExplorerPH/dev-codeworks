@@ -6,9 +6,9 @@ const links = [
   { name: 'OutSystems', url: 'https://www.outsystems.com/profile/lswfyvgigc/overview' },
 ]
 
-const Section = ({ id, icon, title, children }) => (
+const Section = ({ id, title, children }) => (
   <section id={id}>
-    <h2><span aria-hidden="true">{icon} </span>{title}</h2>
+    <h2>{title}</h2>
     <div>{children}</div>
   </section>
 )
@@ -39,7 +39,7 @@ export default function App() {
           </p>
         </header>
 
-        <Section id="experience" icon="💼" title="Experience">
+        <Section id="experience" title="Experience">
           <ol>
             {experience.map((job) => (
               <li key={job.company}>
@@ -51,26 +51,22 @@ export default function App() {
           </ol>
         </Section>
 
-        <Section id="skills" icon="🛠️" title="Skills">
+        <Section id="skills" title="Skills">
           {Object.entries(skills).map(([group, items]) => (
             <div key={group}>
               <h3>{group}</h3>
-              <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1.25rem' }}>
-                {items.map((item) => (
-                  <span key={item}><Icon name={item} />{item}</span>
-                ))}
-              </p>
+              <p>{items.join(', ')}</p>
             </div>
           ))}
         </Section>
 
-        <Section id="certifications" icon="🏆" title="Certifications and awards">
+        <Section id="certifications" title="Certifications and awards">
           {certifications.map(([name, year]) => (
             <p className="row" key={name}><span>{name}</span><span className="muted">{year}</span></p>
           ))}
         </Section>
 
-        <Section id="education" icon="🎓" title="Education">
+        <Section id="education" title="Education">
           {education.map(([course, school, years]) => (
             <div key={course}>
               <h3>{course}</h3>
@@ -79,14 +75,13 @@ export default function App() {
           ))}
         </Section>
 
-        <Section id="contact" icon="📬" title="Contact">
+        <Section id="contact" title="Contact">
           {links.map((l) => (
             <p key={l.name}>
               <Icon name={l.name} />
-              <a href={l.url} target="_blank" rel="noreferrer">{l.name} profile</a>
+              <a href={l.url} target="_blank" rel="noreferrer">{l.name} Profile</a>
             </p>
           ))}
-          <p className="muted">📍 {profile.location}</p>
         </Section>
       </main>
     </>
