@@ -1,5 +1,7 @@
 import { profile, skills, experience, certifications, education } from './data.js'
 
+const linkedin = 'https://www.linkedin.com/in/jegjimenez/'
+
 const Section = ({ id, title, children }) => (
   <section id={id}>
     <h2>{title}</h2>
@@ -24,7 +26,10 @@ export default function App() {
           <h1>{profile.name}</h1>
           <p className="role">{profile.role}</p>
           <p>{profile.summary}</p>
-          <a className="button" href={`mailto:${profile.email}`}>Email me</a>
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <a className="button" href={`mailto:${profile.email}`}>Email me</a>
+            <a className="button" href={linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
+          </p>
         </header>
 
         <Section id="experience" title="Experience">
@@ -65,6 +70,7 @@ export default function App() {
 
         <Section id="contact" title="Contact">
           <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+          <p><a href={linkedin} target="_blank" rel="noreferrer">linkedin.com/in/jegjimenez</a></p>
           <p className="muted">{profile.location}</p>
         </Section>
       </main>
