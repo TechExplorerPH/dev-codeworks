@@ -14,8 +14,10 @@ function reply(question) {
   })
   const has = (pattern) => pattern.test(q)
   const now = experience[0]
+  const intro = `${profile.name} is a ${now.role} at ${now.company}. He is a full stack developer experienced in the whole software development lifecycle, from concept to delivery.`
 
   if (found.length) return `Yes, John's skills include ${found.join(', ')}.`
+  if (has(/\b(who|sino|about|yourself|introduce|what does (he|john) do|what do you do)\b/)) return intro
   if (has(/\b(salary|rate|sahod|hire|available|availability|contact|email|reach|linkedin|phone|number)\b/))
     return `Please message John on LinkedIn: ${linkedin}`
   if (has(/\b(certif\w*|award\w*|achievement\w*)\b/)) return certifications.map(([n, y]) => `${n} (${y})`).join('; ')
@@ -25,7 +27,7 @@ function reply(question) {
   if (has(/\b(experience|work\w*|job\w*|company|companies|career|trabaho|karanasan)\b/))
     return experience.map((j) => `${j.role}, ${j.company} (${j.dates})`).join('; ')
   if (has(/\b(skills?|tech\w*|stack|languages?|alam|kaya|database\w*)\b/)) return `John works with ${allSkills.join(', ')}.`
-  if (has(/\b(who|sino|about|yourself|john|name|pangalan)\b/)) return profile.summary
+  if (has(/\b(john|name|pangalan)\b/)) return intro
   if (has(/\b(hi|hello|hey|kumusta|kamusta)\b/)) return 'Hello! Ask me about John’s experience, skills, certifications, or education.'
   return `I don’t have an answer for that. Try asking about experience or skills, or message John at ${linkedin}.`
 }
@@ -38,9 +40,15 @@ export default function ChatBot() {
   const [messages, setMessages] = useState([
     { me: false, text: 'Hi! I’m John’s automated assistant. Ask me about his work and skills.' },
   ])
-  const end = useRef(null)
+  const log = useRef(null)
 
-  useEffect(() => end.current?.scrollIntoView({ block: 'nearest' }), [messages, open])
+  // Scroll to the latest question so the answer is read from the top.
+  // The braces matter: an effect must not return the result of a scroll call.
+  useEffect(() => {
+    const box = log.current
+    const last = box && [...box.querySelectorAll('.me')].pop()
+    if (last) box.scrollTop = last.offsetTop - box.firstElementChild.offsetTop
+  }, [messages, open])
 
   const ask = (question) => {
     if (!question.trim()) return
@@ -52,11 +60,10 @@ export default function ChatBot() {
     <div className="chat">
       {open && (
         <div className="chat-box" role="dialog" aria-label="Ask about John">
-          <div className="chat-log" aria-live="polite">
+          <div className="chat-log" ref={log} aria-live="polite">
             {messages.map((m, i) => (
               <p key={i} className={m.me ? 'me' : 'bot'}>{m.text}</p>
             ))}
-            <span ref={end} />
           </div>
           <div className="chips">
             {suggestions.map((s) => (
