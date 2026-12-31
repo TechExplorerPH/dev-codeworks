@@ -4,7 +4,7 @@ export const profile = {
   location: 'Calamba City, Laguna, Philippines',
   email: 'johnedward.jimenez@outlook.com',
   summary:
-    'Full stack developer who takes software from concept to delivery. I build business applications, modernize legacy systems, and guide teams to ship on time and within budget.',
+    'Seasoned, forward-looking Senior Software Engineer with a solid background in creating and executing innovative software solutions to enhance business productivity. Highly experienced in all aspects of the software development lifecycle and end-to-end project management, from concept through to development and delivery. Consistently recognized as a hands-on and competent full stack developer who can work on a team or independently. Skilled at coordinating cross-functional teams in a fast-paced, deadline-driven environment to steer timely project completion within budgetary constraints.',
 }
 
 export const skills = {
