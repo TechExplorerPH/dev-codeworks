@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 
 // Months are 0-11. Edit this list to change the seasonal effects.
 const seasons = [
-  { name: 'christmas', months: [10, 11, 0], flake: '❄', spark: '✦' },
-  { name: 'valentines', months: [1], flake: '♥', spark: '♥' },
-  { name: 'halloween', months: [9], flake: '🎃', spark: '✦' },
+  { name: 'christmas', months: [10, 11, 0], flake: '❄' },
+  { name: 'valentines', months: [1], flake: '♥' },
+  { name: 'halloween', months: [9], flake: '🎃' },
 ]
 
 const season = seasons.find((s) => s.months.includes(new Date().getMonth()))
@@ -34,27 +34,7 @@ export default function Seasonal() {
       })
     })
     document.querySelectorAll('header, section').forEach((el) => observer.observe(el))
-
-    // Sparkle trail behind the mouse
-    let last = 0
-    const sparkle = (e) => {
-      if (!season || e.pointerType !== 'mouse' || e.timeStamp - last < 60) return
-      last = e.timeStamp
-      const el = document.createElement('span')
-      el.className = 'spark'
-      el.textContent = season.spark
-      el.setAttribute('aria-hidden', 'true')
-      el.style.left = `${e.clientX + Math.random() * 12 - 6}px`
-      el.style.top = `${e.clientY + Math.random() * 12 - 6}px`
-      el.addEventListener('animationend', () => el.remove())
-      document.body.appendChild(el)
-    }
-    window.addEventListener('pointermove', sparkle)
-
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('pointermove', sparkle)
-    }
+    return () => observer.disconnect()
   }, [])
 
   if (!season) return null
