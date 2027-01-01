@@ -18,7 +18,7 @@
 }
 body { transition: background-color 0.3s, color 0.3s; }
 
-.theme-switch { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 4; width: 4rem; height: 2.1rem; padding: 2px; border: 1px solid var(--line); border-radius: 2rem; background: var(--bg); cursor: pointer; }
+.theme-switch { position: fixed; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 4; width: 4rem; height: 2.1rem; padding: 2px; border: 1px solid var(--line); border-radius: 2rem; background: var(--bg); cursor: pointer; }
 .theme-switch span { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--line); transition: transform 0.25s; }
 .theme-switch[aria-checked='true'] span { transform: translateX(1.85rem); }
 .theme-switch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

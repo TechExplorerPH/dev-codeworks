@@ -25,7 +25,7 @@ nav { position: sticky; top: 0; z-index: 1; display: flex; justify-content: spac
 nav a { text-decoration: none; font-weight: 500; }
 nav > a { flex-shrink: 0; }
 nav span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.25rem; }
-main { max-width: 62.5rem; margin: auto; padding: 0 1.25rem 3rem; }
+main { max-width: 62.5rem; margin: auto; padding: 0 1.25rem 5.5rem; }
 header { padding: 5rem 0; max-width: 42rem; }
 h1 { font-size: clamp(1.25rem, 6.8vw, 4rem); line-height: 1.15; margin: 0; white-space: nowrap; }
 .role { font-size: 1.4rem; color: var(--accent); }
