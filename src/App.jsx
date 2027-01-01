@@ -38,8 +38,9 @@ export default function App() {
           <p className="role">{profile.role}</p>
           <p>{profile.summary}</p>
           <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <a className="button" href="#work">View my work</a>
             {links.map((l) => (
-              <a className="button" key={l.name} href={l.url} target="_blank" rel="noreferrer">
+              <a className="button ghost" key={l.name} href={l.url} target="_blank" rel="noreferrer">
                 <Icon name={l.name} />{l.name}
               </a>
             ))}
@@ -96,12 +97,13 @@ export default function App() {
 
         <Section id="contact" title="Let’s connect">
           <p>Have a project, a role, or an OutSystems question? Send me a message on LinkedIn.</p>
-          {links.map((l) => (
-            <p key={l.name}>
-              <Icon name={l.name} />
-              <a href={l.url} target="_blank" rel="noreferrer">{l.name} Profile</a>
-            </p>
-          ))}
+          <div className="socials">
+            {links.map((l) => (
+              <a key={l.name} href={l.url} target="_blank" rel="noreferrer" aria-label={l.name} title={l.name}>
+                <Icon name={l.name} />
+              </a>
+            ))}
+          </div>
         </Section>
       </main>
     </>

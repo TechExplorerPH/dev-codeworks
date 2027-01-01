@@ -1,0 +1,27 @@
+/* Redesign layout. Colors come from styles.css and theme.css. */
+:root { --glass: color-mix(in srgb, var(--bg) 78%, transparent); }
+.live-bg, .scene { position: fixed; left: 0; z-index: -1; pointer-events: none; }
+.live-bg { top: 0; width: 100%; height: 100%; }
+.scene { bottom: 0; width: max(112%, 900px); aspect-ratio: 1200 / 420; background: var(--accent); opacity: 0.2; -webkit-mask: url('./assets/scene.svg') center / contain no-repeat; mask: url('./assets/scene.svg') center / contain no-repeat; animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-9%, -14px); } }
+@media (prefers-reduced-motion: reduce) { .scene { animation: none; } }
+
+nav { background: var(--glass); backdrop-filter: blur(12px); }
+header { min-height: calc(100svh - 4rem); display: flex; flex-direction: column; justify-content: center; padding: 3rem 0; }
+.role { margin: 0.75rem 0 0; }
+.button { border-radius: 2rem; border: 1px solid var(--accent); }
+.button.ghost { background: transparent; color: var(--accent); }
+section { display: block; margin-bottom: 2rem; padding: 2.25rem; background: var(--glass); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 18px; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 1.75rem; }
+.stats { padding: 1.5rem 2.25rem; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; }
+.cards article { border-top-width: 1px; border-radius: 14px; }
+.cards article:hover { border-color: var(--accent); }
+
+.socials { display: flex; gap: 1rem; }
+.socials a { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 1px solid var(--line); border-radius: 50%; transition: transform 0.25s, border-color 0.25s; }
+.socials a:hover { transform: translateY(-3px); border-color: var(--accent); }
+.socials img { width: 26px; height: 26px; margin: 0 !important; }
+@media (max-width: 700px) {
+  section { padding: 1.5rem 1.15rem; }
+  .stats { padding: 1.25rem; }
+}
