@@ -105,3 +105,37 @@ export const education = [
   ['Computer Programming', 'ACEBA Systems Technology Institute', '2006 to 2008'],
   ['Computer Technician', 'ACEBA Systems Technology Institute', '2006'],
 ]
+
+export const about = [
+  'I am a full stack developer who works across the whole software development lifecycle, from understanding requirements to delivery and support.',
+  'My path has taken me from IT programming and SharePoint solutions to enterprise applications on OutSystems, where I also guide junior and mid-level developers.',
+]
+
+export const strengths = [
+  ['End-to-end delivery', 'Project management and development from concept through delivery.'],
+  ['Hands-on full stack', 'Comfortable building the application, its database, and its integrations.'],
+  ['Independent or in a team', 'Works well on my own or together with others.'],
+  ['Cross-functional coordination', 'Keeps teams moving on deadline-driven projects and within budget.'],
+]
+
+export const journey = [
+  ['2018', 'IT Programmer', 'Phil-Nippon Technical College', 'Requirements, databases, web and Visual Basic programs, and user training.'],
+  ['2019', 'Engineer (.NET Developer)', 'Emerio Philippines', 'SharePoint sites, deployments, and incident support.'],
+  ['2020', 'Senior Software Engineer', 'Allegro MicroSystems Philippines Inc.', 'Business systems, software databases, and SSRS reports.'],
+  ['2023', 'Senior Software Engineer', 'Emapta Versatile Services Inc.', 'Enterprise OutSystems applications, legacy migration, and developer guidance.'],
+]
+
+export const beyondCode = [
+  ['Requirements and documentation', 'User requirement documents, process flowcharts, and functional and design specifications.'],
+  ['Quality assurance', 'Test plans, test cases, debugging, and user acceptance testing.'],
+  ['User training', 'Training programs and support for users during system conversion and implementation.'],
+  ['Mentoring', 'Guiding developers and advocating good development practices.'],
+]
+
+export const faqs = [
+  ['What do you specialize in?', 'Enterprise applications on the OutSystems platform, including API integrations and migration of legacy systems. I also have a full stack background in .NET, web technologies, and SQL databases.'],
+  ['Which business areas have you built for?', 'Finance, human resources, manufacturing, and marketing.'],
+  ['Can you lead a team?', 'Yes. In my current role I guide and lead junior and mid-level developers and enforce development best practices.'],
+  ['Are you certified in OutSystems?', 'Yes: Associate Developer (ODC) in 2024, and Associate Reactive Developer and Associate Traditional Web Developer for OutSystems 11 in 2022.'],
+  ['Where are you based?', 'Calamba City, Laguna, Philippines.'],
+]

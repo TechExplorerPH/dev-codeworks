@@ -1,0 +1,10 @@
+#about .cards { margin-top: 0.5rem; }
+.journey { list-style: none; margin: 0; padding: 0; }
+.journey li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; }
+.journey strong { font-size: 1.3rem; color: var(--accent); }
+.journey p { margin: 0; }
+.journey li + li { margin-top: 1.5rem; }
+.faq details { border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
+.faq summary { cursor: pointer; font-weight: 500; }
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.faq p { margin: 0.5rem 0 0; }
