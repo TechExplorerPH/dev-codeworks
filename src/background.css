@@ -1,0 +1,21 @@
+/* A faint tech pattern behind the whole page. The SVG is used as a mask,
+   so its color follows the light or dark theme. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--accent);
+  opacity: 0.09;
+  -webkit-mask: url('./assets/tech-pattern.svg') repeat;
+  mask: url('./assets/tech-pattern.svg') repeat;
+}
+@media (max-width: 600px) {
+  body::before { -webkit-mask-size: 300px; mask-size: 300px; }
+}
+/* Dark backgrounds need a slightly stronger pattern */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) body::before { opacity: 0.14; }
+}
+:root[data-theme='dark'] body::before { opacity: 0.14; }
