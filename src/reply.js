@@ -1,4 +1,5 @@
 import { google } from './web.js'
+import { linkReply } from './links.js'
 import { profile, skills, experience, certifications, education, strengths, beyondCode } from './data.js'
 
 // Questions about John are answered from data.js. Other questions are marked
@@ -8,7 +9,7 @@ const linkedin = 'linkedin.com/in/jegjimenez'
 const now = experience[0]
 const list = (items) => items.map((i) => `• ${i}`).join('\n')
 
-const tagalog = /\b(ano|anong|sino|saan|nasaan|paano|kailan|ilan|ba|mo|niya|siya|sya|ang|ng|mga|kumusta|kamusta|salamat|trabaho|karanasan|alam|kaya|marunong|pwede|puwede|po|opo|meron|mayroon|natapos|nakatira)\b/
+const tagalog = /\b(ano|anong|sino|sinong|saan|nasaan|paano|kailan|ilan|ba|mo|niya|siya|sya|ang|ng|mga|kumusta|kamusta|salamat|trabaho|karanasan|alam|kaya|marunong|pwede|puwede|po|opo|meron|mayroon|natapos|nakatira)\b/
 
 const topics = [
   {
@@ -100,7 +101,7 @@ const topics = [
 // "John Lennon" is not a question about John Jimenez.
 const aboutJohn = /\b(he|him|his|siya|sya|niya|jej|jimenez)\b|\bjohn\b(?!\s+(?!(edward|g|jimenez|a|an|the|do|does|work\w*|know|good|from|now|currently|based|certified|available|ba|sa|ng|ngayon)\b)[a-z])/
 const toBot = /\b(you|your|ikaw|mo|ka)\b/
-const general = /^((please )?(can|could) you (please )?(tell me|explain|search)|what('s|’s)? |who('s|’s)? |where |when |why |how |define |search |tell me about |ano |sino |saan |nasaan |kailan |bakit |paano )/
+const general = /^((please )?(can|could) you (please )?(tell me|explain|search)|what('s|’s)? |who('s|’s)? |where |when |why |how |define |search |tell me about |ano(ng)? |sino(ng)? |saan |nasaan |kailan |bakit |paano )/
 const live = /\b(weather|forecast|panahon|news|balita|price|presyo|exchange rate|score|what time|anong oras)\b/
 
 const start = ['Who is John?', 'What are his skills?', 'Where does he work now?', 'How can I contact him?']
@@ -117,6 +118,8 @@ export function reply(question, last) {
   })
 
   const personal = aboutJohn.test(q)
+  const link = linkReply(q, say, personal)
+  if (link) return { ...link, next: start }
   const chat = /\b(thanks?|thank you|salamat|bye|paalam|hi|hello|kumusta|kamusta)\b/.test(q)
   // "Can you tell me what is..." is a request for information, not a question about the bot.
   const asksInfo = general.test(q) && !(/^(what|who|how|where)\b.*\b(you|your)\b/.test(q))
