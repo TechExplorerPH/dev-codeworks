@@ -1,6 +1,6 @@
-// Set this to the address of your Cloudflare Worker (see worker/README.md).
-// While it is empty, the chat uses its built-in answers and Wikipedia.
-export const AI_URL = ''
+// Address of the Cloudflare Worker (see worker/README.md).
+// Set it to '' to use only the built-in answers and Wikipedia.
+export const AI_URL = 'https://portfolio-ai.techexplorerph.workers.dev'
 
 export async function askAI(messages) {
   const response = await fetch(AI_URL, {
