@@ -1,5 +1,6 @@
 import { profile, skills, experience, certifications, education } from './data.js'
 import Icon from './Icon.jsx'
+import { Banner } from './Art.jsx'
 import Highlights, { Intro } from './Highlights.jsx'
 import { About, Journey, BeyondCode, Faq } from './About.jsx'
 
@@ -44,6 +45,8 @@ export default function App() {
             ))}
           </p>
         </header>
+
+        <Banner />
 
         <Highlights />
 

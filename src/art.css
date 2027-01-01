@@ -1,0 +1,8 @@
+.art { display: block; width: 100%; height: auto; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art .fill { fill: var(--accent); }
+.art .soft { fill: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+.art .light { stroke: var(--bg); stroke-width: 4; fill: none; }
+.art .panel { fill: var(--bg); }
+.art .backdrop { fill: color-mix(in srgb, var(--accent) 8%, var(--bg)); stroke: none; }
+.card-art { max-width: 15rem; margin: 0 auto 0.9rem; }
+.banner { margin-bottom: 3rem; }
