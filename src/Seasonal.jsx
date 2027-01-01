@@ -1,20 +1,35 @@
 import { useEffect } from 'react'
 
-// Months are 0-11. Edit this list to change the seasonal effects.
-const seasons = [
-  { name: 'christmas', months: [10, 11, 0], flake: '❄' },
-  { name: 'valentines', months: [1], flake: '♥' },
-  { name: 'halloween', months: [9], flake: '🎃' },
-]
+// Dates are [month, day], with months 1-12, based on the visitor's clock.
+// Snow runs from September 1 to January 10, across the new year.
+const today = new Date()
+const date = (today.getMonth() + 1) * 100 + today.getDate()
 
-const season = seasons.find((s) => s.months.includes(new Date().getMonth()))
+const snowing = date >= 901 || date <= 110
+const october = today.getMonth() === 9
+const season = snowing
+  ? { name: 'christmas', count: 110 }
+  : today.getMonth() === 1
+    ? { name: 'valentines', count: 35, flake: '♥' }
+    : null
 
-const flakes = Array.from({ length: 35 }, () => ({
-  left: `${Math.random() * 100}%`,
-  fontSize: `${0.6 + Math.random()}rem`,
-  opacity: 0.35 + Math.random() * 0.5,
-  animationDuration: `${8 + Math.random() * 10}s`,
-  animationDelay: `-${Math.random() * 18}s`,
+// Snow mixes round flurries with snowflakes. October adds a few pumpkins.
+const pick = (i) => {
+  if (season?.flake) return season.flake
+  if (october && i % 12 === 0) return '🎃'
+  return i % 3 === 0 ? '❄' : '•'
+}
+
+const flakes = Array.from({ length: season?.count ?? 0 }, (_, i) => ({
+  symbol: pick(i),
+  style: {
+    left: `${Math.random() * 100}%`,
+    fontSize: `${0.6 + Math.random()}rem`,
+    opacity: 0.35 + Math.random() * 0.5,
+    animationDuration: `${8 + Math.random() * 10}s`,
+    animationDelay: `-${Math.random() * 18}s`,
+    '--drift': `${-4 + Math.random() * 8}rem`,
+  },
 }))
 
 export default function Seasonal() {
@@ -40,8 +55,8 @@ export default function Seasonal() {
   if (!season) return null
   return (
     <div className="fall" aria-hidden="true">
-      {flakes.map((style, i) => (
-        <span key={i} style={style}>{season.flake}</span>
+      {flakes.map(({ symbol, style }, i) => (
+        <span key={i} style={style}>{symbol}</span>
       ))}
     </div>
   )
