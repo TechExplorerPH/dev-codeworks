@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './extras.css'
+import { CardArt } from './Art.jsx'
 
 const stats = [
   ['8+', 'years in software development'],
@@ -52,7 +53,7 @@ export default function Highlights() {
         <h2>What I build</h2>
         <div className="cards">
           {work.map(([title, text]) => (
-            <article key={title}><h3>{title}</h3><p>{text}</p></article>
+            <article key={title}><CardArt name={title} /><h3>{title}</h3><p>{text}</p></article>
           ))}
         </div>
       </section>

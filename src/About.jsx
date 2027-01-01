@@ -1,10 +1,11 @@
 import { about, strengths, journey, beyondCode, faqs } from './data.js'
 import './about.css'
+import { CardArt } from './Art.jsx'
 
 const Cards = ({ items }) => (
   <div className="cards">
     {items.map(([title, text]) => (
-      <article key={title}><h3>{title}</h3><p>{text}</p></article>
+      <article key={title}><CardArt name={title} /><h3>{title}</h3><p>{text}</p></article>
     ))}
   </div>
 )
