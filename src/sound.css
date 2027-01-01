@@ -1,0 +1,2 @@
+.sound-switch { position: fixed; left: 5.5rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 4; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); cursor: pointer; }
+.sound-switch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
