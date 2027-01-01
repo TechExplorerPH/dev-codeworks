@@ -1,6 +1,8 @@
+import { google } from './web.js'
 import { profile, skills, experience, certifications, education, strengths, beyondCode } from './data.js'
 
-// Rule-based answers taken from data.js. No server or API key is needed.
+// Questions about John are answered from data.js. Other questions are marked
+// with `search` so the chat can look them up (see web.js).
 const allSkills = Object.values(skills).flat()
 const linkedin = 'linkedin.com/in/jegjimenez'
 const now = experience[0]
@@ -95,6 +97,12 @@ const topics = [
   },
 ]
 
+// "John Lennon" is not a question about John Jimenez.
+const aboutJohn = /\b(he|him|his|siya|sya|niya|jej|jimenez)\b|\bjohn\b(?!\s+(?!(edward|g|jimenez|a|an|the|do|does|work\w*|know|good|from|now|currently|based|certified|available|ba|sa|ng|ngayon)\b)[a-z])/
+const toBot = /\b(you|your|ikaw|mo|ka)\b/
+const general = /^((please )?(can|could) you (please )?(tell me|explain|search)|what('s|’s)? |who('s|’s)? |where |when |why |how |define |search |tell me about |ano |sino |saan |nasaan |kailan |bakit |paano )/
+const live = /\b(weather|forecast|panahon|news|balita|price|presyo|exchange rate|score|what time|anong oras)\b/
+
 const start = ['Who is John?', 'What are his skills?', 'Where does he work now?', 'How can I contact him?']
 
 // `last` is the id of the previous topic, used for follow-ups such as "tell me more".
@@ -107,6 +115,21 @@ export function reply(question, last) {
     const skill = s.toLowerCase()
     return skill.includes(' ') ? q.includes(skill) : words.includes(skill)
   })
+
+  const personal = aboutJohn.test(q)
+  const chat = /\b(thanks?|thank you|salamat|bye|paalam|hi|hello|kumusta|kamusta)\b/.test(q)
+  // "Can you tell me what is..." is a request for information, not a question about the bot.
+  const asksInfo = general.test(q) && !(/^(what|who|how|where)\b.*\b(you|your)\b/.test(q))
+
+  if (!personal && asksInfo && !chat) {
+    if (live.test(q))
+      return {
+        text: say('I can’t check live information like that.', 'Hindi ko ma-check ang live na impormasyon na ganyan.'),
+        link: { label: say('Search on Google', 'I-search sa Google'), url: google(question) },
+        next: start,
+      }
+    return { search: true, lang, topic: 'web', next: start }
+  }
 
   if (found.length) {
     const names = found.join(', ')
@@ -132,6 +155,9 @@ export function reply(question, last) {
       return { text: list(now.points.slice(0, 6)), topic: last, next: ['Can he lead a team?', 'What are his skills?'] }
   }
 
+  // Never search the web for personal details about John or about the bot.
+  if (!personal && !toBot.test(q) && words.length > 1) return { search: true, lang, topic: 'web', next: start }
+
   return {
     text: say(
       `I don’t have that information. You can ask about John’s skills, experience, or certifications, or message him at ${linkedin}.`,
@@ -143,6 +169,6 @@ export function reply(question, last) {
 
 export const opening = {
   me: false,
-  text: 'Hi! I’m John’s automated assistant. Ask me in English or Tagalog about his work and skills.',
+  text: 'Hi! I’m John’s automated assistant. Ask me in English or Tagalog about his work, or a general question and I’ll look it up on Wikipedia.',
 }
 export { start }
