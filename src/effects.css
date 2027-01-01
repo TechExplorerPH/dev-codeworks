@@ -6,7 +6,10 @@
 
 .fall { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
 .fall span { position: absolute; top: -2rem; color: var(--flake); animation: fall linear infinite; }
-@keyframes fall { to { transform: translate(3rem, 110vh) rotate(360deg); } }
+@keyframes fall { to { transform: translate(var(--drift, 3rem), 110vh) rotate(360deg); } }
+
+/* Fewer flakes on small screens */
+@media (max-width: 600px) { .fall span:nth-child(n + 61) { display: none; } }
 
 /* Hover transitions */
 .button, nav a, ol > li, ol > li::before { transition: transform 0.25s, box-shadow 0.25s, color 0.25s, border-color 0.25s; }
