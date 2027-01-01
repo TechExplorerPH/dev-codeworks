@@ -1,6 +1,7 @@
 import { profile, skills, experience, certifications, education } from './data.js'
 import Icon from './Icon.jsx'
 import Highlights, { Intro } from './Highlights.jsx'
+import { About, Journey, BeyondCode, Faq } from './About.jsx'
 
 const links = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/jegjimenez/' },
@@ -22,8 +23,10 @@ export default function App() {
         <a href="#top">JEJ</a>
         <span>
           <a href="#work">Work</a>
+          <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
+          <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </span>
       </nav>
@@ -43,6 +46,12 @@ export default function App() {
         </header>
 
         <Highlights />
+
+        <About />
+
+        <BeyondCode />
+
+        <Journey />
 
         <Section id="experience" title="Experience">
           <ol>
@@ -80,7 +89,10 @@ export default function App() {
           ))}
         </Section>
 
-        <Section id="contact" title="Contact">
+        <Faq />
+
+        <Section id="contact" title="Let’s connect">
+          <p>Have a project, a role, or an OutSystems question? Send me a message on LinkedIn.</p>
           {links.map((l) => (
             <p key={l.name}>
               <Icon name={l.name} />

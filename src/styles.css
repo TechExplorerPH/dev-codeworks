@@ -23,7 +23,8 @@ a { color: var(--accent); overflow-wrap: anywhere; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 nav { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem max(1.25rem, calc((100% - 60rem) / 2)); background: var(--bg); border-bottom: 1px solid var(--line); }
 nav a { text-decoration: none; font-weight: 500; }
-nav span { display: flex; gap: 1.25rem; }
+nav > a { flex-shrink: 0; }
+nav span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.25rem; }
 main { max-width: 62.5rem; margin: auto; padding: 0 1.25rem 3rem; }
 header { padding: 5rem 0; max-width: 42rem; }
 h1 { font-size: clamp(1.25rem, 6.8vw, 4rem); line-height: 1.15; margin: 0; white-space: nowrap; }
