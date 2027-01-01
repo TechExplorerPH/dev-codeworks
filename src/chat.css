@@ -23,3 +23,4 @@
 .chat-input { display: flex; gap: 0.4rem; padding: 0.4rem 0.8rem 0.8rem; }
 .chat-input input { flex: 1; min-width: 0; font-size: 1rem; padding: 0.4rem 0.8rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 2rem; }
 @media (prefers-reduced-motion: reduce) { .chat-box, .dots i { animation: none; } }
+.chat-log p a { display: block; margin-top: 0.5rem; font-size: 0.85rem; }

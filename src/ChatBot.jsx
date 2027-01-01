@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { reply, opening, start } from './reply.js'
+import { searchWeb } from './web.js'
 import './chat.css'
 
 export default function ChatBot() {
@@ -9,11 +10,8 @@ export default function ChatBot() {
   const [messages, setMessages] = useState([opening])
   const [suggestions, setSuggestions] = useState(start)
   const topic = useRef(null)
-  const timer = useRef(null)
   const log = useRef(null)
   const input = useRef(null)
-
-  useEffect(() => () => clearTimeout(timer.current), [])
 
   // Only focus on devices with a mouse, so phones don't pop up the keyboard.
   useEffect(() => {
@@ -28,18 +26,19 @@ export default function ChatBot() {
     if (last) box.scrollTop = last.offsetTop - box.offsetTop
   }, [messages, typing, open])
 
-  const ask = (question) => {
+  const ask = async (question) => {
     if (!question.trim() || typing) return
     const answer = reply(question, topic.current)
     setMessages((m) => [...m, { me: true, text: question }])
     setText('')
     setTyping(true)
-    timer.current = setTimeout(() => {
-      topic.current = answer.topic || topic.current
-      setMessages((m) => [...m, { me: false, text: answer.text }])
-      setSuggestions(answer.next)
-      setTyping(false)
-    }, Math.min(1400, 450 + answer.text.length * 3))
+    const pause = new Promise((done) => setTimeout(done, 600))
+    const result = answer.search ? await searchWeb(question, answer.lang) : answer
+    await pause
+    topic.current = answer.topic || topic.current
+    setMessages((m) => [...m, { me: false, text: result.text, link: result.link }])
+    setSuggestions(answer.next)
+    setTyping(false)
   }
 
   return (
@@ -48,12 +47,15 @@ export default function ChatBot() {
         <div className="chat-box" role="dialog" aria-label="Ask about John">
           <div className="chat-head">
             <span className="avatar" aria-hidden="true">JEJ</span>
-            <div><strong>John’s assistant</strong><small>Automated replies</small></div>
+            <div><strong>John’s assistant</strong><small>Automated · general questions go to Wikipedia</small></div>
             <button aria-label="Close chat" onClick={() => setOpen(false)}>✕</button>
           </div>
           <div className="chat-log" ref={log} aria-live="polite">
             {messages.map((m, i) => (
-              <p key={i} className={m.me ? 'me' : 'bot'}>{m.text}</p>
+              <p key={i} className={m.me ? 'me' : 'bot'}>
+                {m.text}
+                {m.link && <a href={m.link.url} target="_blank" rel="noreferrer">{m.link.label}</a>}
+              </p>
             ))}
             {typing && <p className="bot dots" aria-label="Typing"><i /><i /><i /></p>}
           </div>
@@ -63,7 +65,7 @@ export default function ChatBot() {
             ))}
           </div>
           <form className="chat-input" onSubmit={(e) => { e.preventDefault(); ask(text) }}>
-            <input ref={input} value={text} aria-label="Your question" placeholder="Type a question" onChange={(e) => setText(e.target.value)} />
+            <input ref={input} value={text} aria-label="Your question" placeholder="Ask me anything" onChange={(e) => setText(e.target.value)} />
             <button type="submit" disabled={typing || !text.trim()}>Send</button>
           </form>
         </div>
