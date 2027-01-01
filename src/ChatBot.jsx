@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { reply, opening, start } from './reply.js'
 import { searchWeb } from './web.js'
+import { AI_URL, askAI } from './ai.js'
 import './chat.css'
 
 export default function ChatBot() {
@@ -33,7 +34,15 @@ export default function ChatBot() {
     setText('')
     setTyping(true)
     const pause = new Promise((done) => setTimeout(done, 600))
-    const result = answer.search ? await searchWeb(question, answer.lang) : answer
+    // Verified links are answered directly. Everything else goes to the AI when
+    // it is set up, and falls back to the built-in answers if it fails.
+    let result
+    if (AI_URL && !answer.link) {
+      const history = [...messages.slice(1), { me: true, text: question }]
+        .map((m) => ({ role: m.me ? 'user' : 'assistant', content: m.text }))
+      result = await askAI(history).then((reply) => ({ text: reply }), () => null)
+    }
+    result ||= answer.search ? await searchWeb(question, answer.lang) : answer
     await pause
     topic.current = answer.topic || topic.current
     setMessages((m) => [...m, { me: false, text: result.text, link: result.link }])
@@ -47,7 +56,7 @@ export default function ChatBot() {
         <div className="chat-box" role="dialog" aria-label="Ask about John">
           <div className="chat-head">
             <span className="avatar" aria-hidden="true">JEJ</span>
-            <div><strong>John’s assistant</strong><small>Automated · general questions go to Wikipedia</small></div>
+            <div><strong>John’s assistant</strong><small>{AI_URL ? 'AI replies can be wrong' : 'Automated · general questions go to Wikipedia'}</small></div>
             <button aria-label="Close chat" onClick={() => setOpen(false)}>✕</button>
           </div>
           <div className="chat-log" ref={log} aria-live="polite">
