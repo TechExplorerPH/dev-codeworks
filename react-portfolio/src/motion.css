@@ -1,0 +1,39 @@
+/* Let the live wallpaper show through the sections */
+header::after, main > section::after, footer::after { content: none; }
+.backdrop { opacity: 0.28; animation: wander 26s ease-in-out infinite alternate; }
+header > .backdrop { opacity: 0.4; animation: wander 26s ease-in-out infinite alternate; }
+header, main > section, footer { overflow: hidden; }
+.backdrop { -webkit-mask: linear-gradient(transparent, #000 20% 80%, transparent); mask: linear-gradient(transparent, #000 20% 80%, transparent); }
+@keyframes wander { from { transform: scale(1.05) translate(-1.5%, -1%); } to { transform: scale(1.2) translate(2%, 1.5%); } }
+
+.progress { position: fixed; top: 0; left: 0; z-index: 6; width: 100%; height: 3px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--accent), var(--neon)); box-shadow: 0 0 12px var(--neon); }
+.cursor-glow { position: fixed; top: -12rem; left: -12rem; z-index: 3; width: 24rem; height: 24rem; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #1e90ff26, transparent 65%); mix-blend-mode: screen; transform: translate(-999px, -999px); }
+@media (pointer: coarse) { .cursor-glow { display: none; } }
+
+/* Logo */
+.logo { font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.logo b { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-right: 0.55rem; border-radius: 10px; font: 700 0.85rem ui-monospace, monospace; color: #04101f; background: linear-gradient(135deg, var(--accent), var(--neon)); box-shadow: var(--glow); }
+
+/* Loading screen */
+.intro { z-index: 20; background: radial-gradient(circle at center, #0d2547, #05080f 70%); animation-delay: 2.4s; }
+.intro .bar { width: 14rem; background: linear-gradient(90deg, var(--accent), var(--neon)); box-shadow: 0 0 14px var(--neon); animation-duration: 2.3s; }
+.loader { position: relative; display: grid; place-items: center; width: 9rem; height: 9rem; }
+.loader i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--accent); filter: drop-shadow(0 0 8px var(--accent)); animation: spin 1.2s linear infinite; }
+.loader i:nth-child(2) { inset: 0.9rem; border-top-color: var(--neon); animation: spin 0.9s linear infinite reverse; }
+.loader i:nth-child(3) { inset: 1.8rem; border-top-color: #8cc8ff; animation-duration: 0.7s; }
+.intro .loader code { font-size: 1.6rem; animation: blink-soft 1s ease-in-out infinite alternate; }
+.intro .loading-text { font: 700 1.1rem ui-monospace, monospace; letter-spacing: 0.5em; text-transform: uppercase; color: #cfe8ff; }
+.loading-text::after { content: '...'; display: inline-block; width: 3ch; text-align: left; overflow: hidden; vertical-align: bottom; animation: dots-in 1.2s steps(4) infinite; }
+.percent { font: 500 0.9rem ui-monospace, monospace; color: var(--neon); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink-soft { from { opacity: 0.35; } }
+@keyframes dots-in { from { width: 0; } to { width: 4ch; } }
+header > :not(.backdrop) { animation-delay: 2.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, header > .backdrop { animation: none; }
+  .cursor-glow { display: none; }
+}
+/* Progress fills a visible, centered track */
+.intro .bar { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--neon)) left / 100% 100% no-repeat #ffffff1a; animation: load 2.3s ease-in-out both; }
+@keyframes load { from { background-size: 0 100%; } }

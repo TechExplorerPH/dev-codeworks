@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './extras.css'
 
 export const stats = [
@@ -28,12 +28,21 @@ export const steps = [
 
 export function Intro() {
   const [done, setDone] = useState(false)
+  const [percent, setPercent] = useState(0)
+
+  useEffect(() => {
+    const start = performance.now()
+    const timer = setInterval(() => setPercent(Math.min(100, Math.round((performance.now() - start) / 22))), 40)
+    return () => clearInterval(timer)
+  }, [])
+
   if (done) return null
   return (
     <div className="intro" onClick={() => setDone(true)} onAnimationEnd={(e) => e.animationName === 'leave' && setDone(true)}>
-      <code>&lt;JEJ /&gt;</code>
-      <p>Building software that works for people</p>
+      <div className="loader" aria-hidden="true"><i /><i /><i /><code>&lt;/&gt;</code></div>
+      <p className="loading-text" role="status">Loading</p>
       <div className="bar" />
+      <span className="percent" aria-hidden="true">{percent}%</span>
     </div>
   )
 }

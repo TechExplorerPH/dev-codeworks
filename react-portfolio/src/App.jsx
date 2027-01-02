@@ -72,7 +72,7 @@ export default function App() {
     <>
       <Intro />
       <nav>
-        <a href="#top" className="logo"><b>JEJ</b> John</a>
+        <a href="#top" className="logo"><b aria-hidden="true">&lt;/&gt;</b>John Jimenez</a>
         <span>{menu.map(([name, href]) => <a key={name} href={href}>{name}</a>)}</span>
         <External href={linkedin} className="button connect">Let’s Connect</External>
       </nav>
@@ -172,7 +172,7 @@ export default function App() {
       <footer>
         <Backdrop src={images.footer} />
         <h2>Thanks for visiting!</h2>
-        <p className="logo"><b>JEJ</b> John</p>
+        <p className="logo"><b aria-hidden="true">&lt;/&gt;</b>John Jimenez</p>
         <p className="text-links">{menu.map(([name, href]) => <a key={name} href={href}>{name}</a>)}</p>
         <Socials />
         <p><a className="button" href="#contact">Send a message</a></p>

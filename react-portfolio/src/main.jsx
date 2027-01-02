@@ -8,12 +8,15 @@ import './effects.css'
 import './midnight.css'
 import './layout.css'
 import './future.css'
+import './motion.css'
+import Effects from './Effects.jsx'
 import LiveBackground from './LiveBackground.jsx'
 
 createRoot(document.getElementById('root')).render(
   <>
     <div className="scene" aria-hidden="true" />
     <LiveBackground />
+    <Effects />
     <App />
     <Seasonal />
     <ChatBot />
