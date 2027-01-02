@@ -53,39 +53,15 @@ const Socials = () => (
   </div>
 )
 
-// There is no mail server, so the form copies the message and opens LinkedIn.
-function ContactForm() {
-  const [status, setStatus] = useState('')
-  const send = async (e) => {
-    e.preventDefault()
-    const f = Object.fromEntries(new FormData(e.target))
-    const text = `Subject: ${f.subject}\n\n${f.message}\n\nFrom: ${f.name} (${f.email})`
-    window.open(linkedin, '_blank', 'noopener')
-    try {
-      await navigator.clipboard.writeText(text)
-      setStatus('Message copied. Paste it into a LinkedIn message to John.')
-    } catch {
-      setStatus(`Copy this and send it on LinkedIn:\n\n${text}`)
-    }
-  }
-  return (
-    <form className="contact-form" onSubmit={send}>
-      <label>Name<input name="name" required autoComplete="name" /></label>
-      <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-      <label>Subject
-        <select name="subject">
-          <option>Job opportunity</option>
-          <option>Project inquiry</option>
-          <option>OutSystems question</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label>Message<textarea name="message" rows="5" required /></label>
-      <button className="button" type="submit">Copy message and open LinkedIn</button>
-      <p className="muted" role="status">{status}</p>
-    </form>
-  )
-}
+// The chat assistant drafts messages, so there is no separate form.
+const AiContact = () => (
+  <div className="ai-panel">
+    <span className="orb" aria-hidden="true">AI</span>
+    <h3>Write to John with AI</h3>
+    <p className="muted">Tell the assistant your name and why you’re reaching out. It drafts the message, and you send it on LinkedIn.</p>
+    <button type="button" className="button" onClick={() => window.dispatchEvent(new Event('ask-email'))}>Draft a message with AI</button>
+  </div>
+)
 
 export default function App() {
   const [kind, setKind] = useState('All')
@@ -188,7 +164,7 @@ export default function App() {
               <p className="muted">📍 {profile.location}</p>
               <Faq />
             </div>
-            <ContactForm />
+            <AiContact />
           </div>
         </Section>
       </main>

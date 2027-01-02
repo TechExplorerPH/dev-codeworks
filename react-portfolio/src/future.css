@@ -1,0 +1,51 @@
+/* Futuristic finish: glass panels, glowing edges, and gradient controls */
+:root { --neon: #22e0ff; --glow: 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* Buttons */
+.button { border: 0; color: #04101f; font-weight: 700; letter-spacing: 0.03em; background: linear-gradient(110deg, var(--accent), var(--neon), var(--accent)) 0 0 / 200% 100%; box-shadow: var(--glow); transition: background-position 0.5s, transform 0.25s, box-shadow 0.25s; }
+.button:hover { background-position: 100% 0; transform: translateY(-3px); box-shadow: 0 0 34px color-mix(in srgb, var(--neon) 60%, transparent); }
+.button.ghost { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: inset 0 0 0 1px var(--accent); }
+.steps button { background: var(--glass); backdrop-filter: blur(6px); }
+.steps button:hover { border-color: var(--accent); box-shadow: var(--glow); }
+.steps button[aria-pressed='true'] { color: #04101f; font-weight: 700; background: linear-gradient(110deg, var(--accent), var(--neon)); border-color: transparent; box-shadow: var(--glow); }
+
+/* Panels and cards: a gradient edge that lights up on hover */
+.cards article, .toolbox li, .ai-panel, section .stats, .job {
+  position: relative; border: 1px solid transparent; border-radius: 18px;
+  background: linear-gradient(color-mix(in srgb, var(--bg) 86%, transparent), color-mix(in srgb, var(--bg) 86%, transparent)) padding-box,
+    linear-gradient(135deg, var(--accent), transparent 35% 65%, var(--neon)) border-box;
+  backdrop-filter: blur(10px); transition: transform 0.3s, box-shadow 0.3s;
+}
+.cards article:hover, .toolbox li:hover { transform: translateY(-6px); box-shadow: 0 14px 40px color-mix(in srgb, var(--accent) 35%, transparent); }
+.cards article::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 40%, #ffffff22 50%, transparent 60%) 150% 0 / 250% 100% no-repeat; transition: background-position 0.6s; }
+.cards article:hover::after { background-position: -50% 0; }
+.preview { transition: transform 0.4s; }
+.cards article:hover .preview { transform: scale(1.06); }
+.tag { border: 0; background: color-mix(in srgb, var(--accent) 18%, transparent); font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+.chips-list li { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Headings and numbers */
+main h2, footer h2, .stats strong, h1 em { width: fit-content; background: linear-gradient(100deg, var(--accent), var(--neon)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 em { display: inline-block; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 60%, transparent)); }
+footer h2 { margin-inline: auto; }
+.eyebrow::after { content: ''; display: inline-block; width: 4rem; height: 1px; margin-left: 0.75rem; vertical-align: middle; background: linear-gradient(90deg, var(--accent), transparent); }
+
+/* Navigation and photo */
+nav { border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, var(--accent), transparent) 1; }
+.photo { box-shadow: var(--glow); }
+
+/* AI contact panel */
+.ai-panel { align-self: start; padding: 2rem; text-align: center; }
+.ai-panel .button { font: inherit; font-weight: 700; cursor: pointer; }
+.orb { display: grid; place-items: center; width: 5rem; height: 5rem; margin: 0 auto 1rem; border-radius: 50%; color: #04101f; font-weight: 700; background: radial-gradient(circle at 30% 30%, #fff, var(--neon) 35%, var(--accent)); box-shadow: var(--glow); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 48px var(--neon); transform: scale(1.06); } }
+
+/* Darker blue text keeps light mode readable */
+:root[data-theme='light'] .button.ghost, :root[data-theme='light'] main h2 { filter: brightness(0.8); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none; }
+  .button, .cards article, .toolbox li, .preview, .cards article::after { transition: none; }
+}
+.job { margin-bottom: 0.6rem; }
+header > .backdrop { opacity: 0.9; }

@@ -1,6 +1,6 @@
 # Pictures
 
-Replace these placeholders with your own pictures, or pictures you have permission to use.
+The SVG files here are original artwork made for this site. Replace any of them with your own pictures, or pictures you have permission to use.
 Add your file here (for example `hero.jpg`), then change its name in `src/images.js`.
 
 | Name | Where it shows | Suggested size |
