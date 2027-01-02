@@ -1,6 +1,6 @@
 # Portfolio of John Edward Jimenez
 
-React + Vite. Light and dark mode follow the device setting.
+React + Vite. Dark mode only.
 
 ## Run
 
