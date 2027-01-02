@@ -14,7 +14,6 @@ import LiveBackground from './LiveBackground.jsx'
 
 createRoot(document.getElementById('root')).render(
   <>
-    <div className="scene" aria-hidden="true" />
     <LiveBackground />
     <Effects />
     <App />
