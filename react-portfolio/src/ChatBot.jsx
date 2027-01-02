@@ -91,7 +91,7 @@ export default function ChatBot() {
       {open && (
         <div className="chat-box" role="dialog" aria-label="Ask about John">
           <div className="chat-head">
-            <span className="avatar" aria-hidden="true">JEJ</span>
+            <span className="avatar" aria-hidden="true">AI</span>
             <div><strong>John’s assistant</strong><small>AI replies can be wrong</small></div>
             <button aria-label="Close chat" onClick={() => setOpen(false)}>✕</button>
           </div>
