@@ -1,0 +1,85 @@
+.robot { display: block; overflow: visible; --x: 0px; --y: 0px; }
+.robot g, .robot ellipse, .robot circle, .robot text { transform-box: fill-box; transform-origin: center; }
+.robot .shell { fill: #eef5ff; stroke: #9cc7f5; stroke-width: 3; }
+.robot .visor { fill: #07142b; stroke: #1e90ff; stroke-width: 3; }
+.robot .ear, .robot .core, .robot .bulb, .robot .jet { fill: #22e0ff; filter: drop-shadow(0 0 7px #1e90ff); }
+.robot .stalk, .robot .limb { fill: none; stroke: #9cc7f5; stroke-width: 10; stroke-linecap: round; }
+.robot .stalk { stroke-width: 5; }
+.robot .eye { fill: #1ea8ff; filter: drop-shadow(0 0 6px #22e0ff); }
+.robot .eyes .open { translate: var(--x) var(--y); animation: blink 4s infinite; }
+.robot .closed { fill: none; stroke: #22e0ff; stroke-width: 5; stroke-linecap: round; }
+.robot .hearts { fill: #ff5c8a; }
+.robot .mouth { fill: none; stroke: #8fe9ff; stroke-width: 4; stroke-linecap: round; }
+.robot .talker { fill: #8fe9ff; }
+.robot .shadow { fill: #1e90ff; opacity: 0.35; animation: shade 3s ease-in-out infinite; }
+.robot .closed, .robot .hearts, .robot .talker, .robot .extra { display: none; }
+
+/* Always alive: float, glowing core and thruster, swaying antenna and arms */
+.robot .all { animation: float 3s ease-in-out infinite; }
+.robot .core { animation: pulse-core 1.6s ease-in-out infinite; }
+.robot .jet { animation: flame 0.25s ease-in-out infinite alternate; }
+.robot .antenna { transform-origin: bottom; animation: sway 2.4s ease-in-out infinite alternate; }
+.robot .arm.left { transform-origin: top right; animation: sway 2.8s ease-in-out infinite alternate; }
+.robot .arm.right { transform-origin: top left; animation: sway 2.8s ease-in-out infinite alternate-reverse; }
+.robot .head { transform-origin: bottom; transition: rotate 0.4s; }
+
+/* Idle tricks */
+.robot.wave .arm.right { animation: wave 0.45s ease-in-out 4 alternate; }
+.robot.wave .head { rotate: 7deg; }
+.robot.jump .all { animation: jump 0.9s ease-in-out 2; }
+.robot.jump .arm.left, .robot.happy .arm.left { animation: cheer-left 0.45s ease-in-out infinite alternate; }
+.robot.jump .arm.right, .robot.happy .arm.right { animation: cheer-right 0.45s ease-in-out infinite alternate; }
+.robot.spin .all { animation: twirl 1.4s ease-in-out; }
+.robot.dance .all { animation: dance 0.6s ease-in-out infinite alternate; }
+.robot.dance .head { animation: sway 0.3s ease-in-out infinite alternate-reverse; }
+.robot.wink .eye.r { transform: scaleY(0.1); }
+.robot.wink .glint { display: none; }
+.robot.look .head { animation: peek 1.9s ease-in-out; }
+.robot.love .open, .robot.sleep .open, .robot.happy .open { display: none; }
+.robot.love .hearts { display: inline; animation: beat 0.5s ease-in-out infinite alternate; transform-origin: center; }
+.robot.happy .closed, .robot.sleep .closed { display: inline; }
+.robot.happy .all { animation: jump 0.7s ease-in-out infinite; }
+.robot.sleep .all { animation-duration: 6s; }
+.robot.sleep .head { rotate: 12deg; }
+.robot.sleep .zzz { display: inline; fill: #8fe9ff; font: 700 26px ui-monospace, monospace; animation: snore 2.2s ease-in-out infinite; }
+
+/* Reactions to the chat */
+.robot.listen .head { rotate: -8deg; }
+.robot.listen .eyes { scale: 1.12; }
+.robot.think .head { animation: ponder 1.6s ease-in-out infinite alternate; }
+.robot.think .think-dots { display: inline; fill: #8fe9ff; animation: snore 1.2s ease-in-out infinite; }
+.robot.think .arm.right { animation: none; rotate: -75deg; }
+.robot.talk .mouth { display: none; }
+.robot.talk .talker { display: inline; animation: chatter 0.22s ease-in-out infinite alternate; }
+.robot.talk .head { animation: sway 0.5s ease-in-out infinite alternate; }
+.robot.talk .arm.left { animation: cheer-left 0.8s ease-in-out infinite alternate; }
+
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes shade { 50% { transform: scale(0.75); opacity: 0.2; } }
+@keyframes blink { 0%, 93%, 100% { scale: 1 1; } 96% { scale: 1 0.08; } }
+@keyframes pulse-core { 50% { transform: scale(1.35); opacity: 0.7; } }
+@keyframes flame { to { transform: scale(0.65, 1.5); opacity: 0.6; } }
+@keyframes sway { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes wave { from { rotate: -100deg; } to { rotate: -145deg; } }
+@keyframes cheer-left { from { rotate: 60deg; } to { rotate: 130deg; } }
+@keyframes cheer-right { from { rotate: -60deg; } to { rotate: -130deg; } }
+@keyframes jump { 20% { transform: scale(1.08, 0.9); } 50% { transform: translateY(-34px) scale(0.95, 1.06); } 80% { transform: scale(1.06, 0.93); } }
+@keyframes twirl { 50% { transform: translateY(-20px) scaleX(-1); } }
+@keyframes dance { from { transform: translateX(-10px) rotate(-9deg); } to { transform: translateX(10px) rotate(9deg); } }
+@keyframes peek { 30% { rotate: -14deg; } 70% { rotate: 14deg; } }
+@keyframes ponder { from { rotate: -10deg; } to { rotate: 10deg; } }
+@keyframes beat { to { transform: scale(1.12); } }
+@keyframes chatter { from { transform: scale(1, 0.25); } }
+@keyframes snore { 50% { translate: 4px -8px; opacity: 0.4; } }
+
+/* In the chat */
+.chat .chat-toggle { position: relative; padding: 0; border: 0; border-radius: 24px; background: none; box-shadow: none; filter: drop-shadow(0 8px 14px #0008); }
+.chat .chat-toggle:hover { transform: scale(1.08); }
+.bubble { position: absolute; right: 70%; bottom: 85%; white-space: nowrap; padding: 0.35rem 0.8rem; border-radius: 16px 16px 2px 16px; background: #eef5ff; color: #07142b; font-weight: 700; font-size: 0.85rem; animation: pop-bubble 6s ease-in-out infinite; }
+@keyframes pop-bubble { 0%, 8% { opacity: 0; transform: translateY(8px) scale(0.8); } 14%, 70% { opacity: 1; transform: none; } 78%, 100% { opacity: 0; } }
+.chat-head .robot { flex-shrink: 0; margin: -0.2rem 0; }
+@media (max-width: 600px) { .chat .chat-toggle .robot { width: 76px; height: 88px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .robot *, .bubble { animation: none !important; }
+}
