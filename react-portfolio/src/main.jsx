@@ -8,6 +8,7 @@ import './theme.css'
 import './effects.css'
 import './midnight.css'
 import './layout.css'
+import './future.css'
 import LiveBackground from './LiveBackground.jsx'
 
 createRoot(document.getElementById('root')).render(

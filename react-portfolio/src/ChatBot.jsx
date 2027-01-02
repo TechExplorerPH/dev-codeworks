@@ -54,6 +54,16 @@ export default function ChatBot() {
     if (last) box.scrollTop = last.offsetTop - box.offsetTop
   }, [messages, typing, open])
 
+  // The contact section's button opens the chat and starts an email draft.
+  useEffect(() => {
+    const draft = () => {
+      setOpen(true)
+      ask('Help me write an email to John')
+    }
+    window.addEventListener('ask-email', draft)
+    return () => window.removeEventListener('ask-email', draft)
+  })
+
   const ask = async (question) => {
     if (!question.trim() || typing) return
     const answer = reply(question, topic.current)
