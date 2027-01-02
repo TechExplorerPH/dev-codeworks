@@ -1,35 +1,25 @@
 import { useEffect, useState } from 'react'
 
-const readSaved = () => {
+// Dark grey is the default. A visitor's own choice is remembered.
+const readDark = () => {
   try {
-    const value = localStorage.getItem('theme')
-    return value === 'light' || value === 'dark' ? value : null
+    return localStorage.getItem('theme') !== 'light'
   } catch {
-    return null
+    return true
   }
 }
 
 export default function ThemeSwitch() {
-  const [query] = useState(() => window.matchMedia('(prefers-color-scheme: dark)'))
-  const [systemDark, setSystemDark] = useState(query.matches)
-  const [saved, setSaved] = useState(readSaved)
-  const dark = saved ? saved === 'dark' : systemDark
+  const [dark, setDark] = useState(readDark)
 
   useEffect(() => {
-    const onChange = (e) => setSystemDark(e.matches)
-    query.addEventListener('change', onChange)
-    return () => query.removeEventListener('change', onChange)
-  }, [query])
-
-  useEffect(() => {
-    if (saved) document.documentElement.dataset.theme = saved
-  }, [saved])
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  }, [dark])
 
   const toggle = () => {
-    const next = dark ? 'light' : 'dark'
-    setSaved(next)
+    setDark(!dark)
     try {
-      localStorage.setItem('theme', next)
+      localStorage.setItem('theme', dark ? 'light' : 'dark')
     } catch {
       // Storage is blocked: the choice lasts for this visit only
     }

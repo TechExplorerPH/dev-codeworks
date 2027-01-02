@@ -1,0 +1,7 @@
+html:root[data-theme='dark'] { --bg: #1e1f22; --ink: #ececee; --muted: #a9abb2; --accent: #8fbcea; --line: #3a3c42; --flake: #ffffff; }
+html .chat .chat-box { background: color-mix(in srgb, var(--bg) 92%, var(--ink)); }
+html .chat .chat-head { background: color-mix(in srgb, var(--bg) 84%, var(--ink)); }
+html .chat .chat-log p.bot, html .chat .chat-input input { background: var(--bg); }
+.draft { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
+.chat-log .draft a { margin: 0; }
+.draft small { color: var(--muted); }
