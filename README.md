@@ -1,18 +1,9 @@
-# Portfolio of John Edward Jimenez
+# dev-codeworks
 
-React + Vite. Light and dark mode follow the device setting.
+Portfolios of John Edward Jimenez, one folder for each platform or language.
 
-## Run
+| Folder | Built with | Live site |
+|---|---|---|
+| [react-portfolio](react-portfolio/) | React + Vite | https://techexplorerph.github.io/dev-codeworks/ |
 
-```bash
-npm install
-npm run dev
-```
-
-## Build
-
-```bash
-npm run build
-```
-
-Edit the content in `src/data.js`.
+GitHub Pages publishes `react-portfolio` only (see `.github/workflows/deploy.yml`). To publish another portfolio as well, that workflow has to be changed.
