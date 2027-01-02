@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { profile, skills, experience, certifications, education, about, strengths, beyondCode } from './data.js'
 import Icon from './Icon.jsx'
-import { CardArt } from './Art.jsx'
+import { images, previews } from './images.js'
 import { Intro, stats, work, steps } from './Highlights.jsx'
 import { Faq } from './About.jsx'
 
@@ -26,8 +26,11 @@ const External = ({ href, children, ...rest }) => (
   <a href={href} target="_blank" rel="noreferrer" {...rest}>{children}</a>
 )
 
-const Section = ({ id, label, title, children }) => (
+const Backdrop = ({ src }) => <img className="backdrop" src={src} alt="" />
+
+const Section = ({ id, label, title, image, children }) => (
   <section id={id}>
+    <Backdrop src={image} />
     <p className="eyebrow">// {label}</p>
     <h2>{title}</h2>
     {children}
@@ -100,6 +103,7 @@ export default function App() {
 
       <main id="top">
         <header>
+          <Backdrop src={images.hero} />
           <h1>Hi, I’m <em>John</em></h1>
           <p className="role">Building software that works for people</p>
           <p>{profile.role} delivering enterprise applications on OutSystems, with a full stack background from concept through to delivery.</p>
@@ -112,9 +116,10 @@ export default function App() {
           <a className="scroll-hint" href="#about">Scroll to explore ↓</a>
         </header>
 
-        <Section id="about" label="01. About me" title="About me">
+        <Section id="about" image={images.about} label="01. About me" title="About me">
           <div className="two">
             <div>
+              <img className="photo" src={images.profile} alt={profile.name} />
               {about.map((p) => <p key={p}>{p}</p>)}
               <ul className="chips-list">{strengths.map(([title]) => <li key={title}>{title}</li>)}</ul>
             </div>
@@ -143,12 +148,12 @@ export default function App() {
           ))}
         </Section>
 
-        <Section id="work" label="02. Projects" title="What I build">
+        <Section id="work" image={images.projects} label="02. Projects" title="What I build">
           <Tabs options={['All', ...new Set(Object.values(categories))]} active={kind} onChange={setKind} />
           <div className="cards">
             {work.filter(([title]) => kind === 'All' || categories[title] === kind).map(([title, text]) => (
               <article key={title}>
-                <CardArt name={title} />
+                <img className="preview" src={previews[work.findIndex(([t]) => t === title)]} alt="" />
                 <span className="tag">{categories[title]}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -164,7 +169,7 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="skills" label="03. Skills" title="My toolbox">
+        <Section id="skills" image={images.skills} label="03. Skills" title="My toolbox">
           <Tabs options={['All', ...Object.keys(skills)]} active={group} onChange={setGroup} />
           <ul className="toolbox">
             {Object.entries(skills)
@@ -175,7 +180,7 @@ export default function App() {
           </ul>
         </Section>
 
-        <Section id="contact" label="04. Contact" title="Let’s connect">
+        <Section id="contact" image={images.contact} label="04. Contact" title="Let’s connect">
           <div className="two">
             <div>
               <p>Have a project, a role, or an OutSystems question? I’d be glad to hear from you.</p>
@@ -189,6 +194,7 @@ export default function App() {
       </main>
 
       <footer>
+        <Backdrop src={images.footer} />
         <h2>Thanks for visiting!</h2>
         <p className="logo"><b>JEJ</b> John</p>
         <p className="text-links">{menu.map(([name, href]) => <a key={name} href={href}>{name}</a>)}</p>
