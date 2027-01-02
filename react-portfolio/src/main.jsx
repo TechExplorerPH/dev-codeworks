@@ -3,11 +3,11 @@ import App from './App.jsx'
 import Seasonal from './Seasonal.jsx'
 import ThemeSwitch from './ThemeSwitch.jsx'
 import ChatBot from './ChatBot.jsx'
-import SoundEffects from './SoundEffects.jsx'
 import './styles.css'
 import './theme.css'
 import './effects.css'
 import './midnight.css'
+import './layout.css'
 import LiveBackground from './LiveBackground.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -18,6 +18,5 @@ createRoot(document.getElementById('root')).render(
     <Seasonal />
     <ThemeSwitch />
     <ChatBot />
-    <SoundEffects />
   </>
 )

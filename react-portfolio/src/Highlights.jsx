@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import './extras.css'
-import { CardArt } from './Art.jsx'
 
-const stats = [
+export const stats = [
   ['8+', 'years in software development'],
   ['4', 'organizations served'],
   ['3', 'OutSystems certifications'],
   ['2×', 'Best Developer of the Month, 2023'],
 ]
 
-const work = [
+export const work = [
   ['Low-code enterprise apps', 'Enterprise-grade applications built on OutSystems, with API integrations.'],
   ['Legacy modernization', 'Moving older systems to OutSystems so teams can keep improving them.'],
   ['Business systems', 'Programs for finance, human resources, manufacturing, and marketing.'],
@@ -18,7 +17,7 @@ const work = [
   ['Team leadership', 'Guiding junior and mid-level developers and setting good practices.'],
 ]
 
-const steps = [
+export const steps = [
   ['Understand', 'I work with business teams to learn their processes and analyze user requirements.'],
   ['Design', 'I turn requirements into flowcharts and functional and design specifications.'],
   ['Build', 'I develop applications, design databases, and integrate APIs.'],
@@ -36,39 +35,5 @@ export function Intro() {
       <p>Building software that works for people</p>
       <div className="bar" />
     </div>
-  )
-}
-
-export default function Highlights() {
-  const [active, setActive] = useState(0)
-  return (
-    <>
-      <ul className="stats">
-        {stats.map(([value, label]) => (
-          <li key={label}><strong>{value}</strong>{label}</li>
-        ))}
-      </ul>
-
-      <section id="work">
-        <h2>What I build</h2>
-        <div className="cards">
-          {work.map(([title, text]) => (
-            <article key={title}><CardArt name={title} /><h3>{title}</h3><p>{text}</p></article>
-          ))}
-        </div>
-      </section>
-
-      <section id="process">
-        <h2>How I deliver</h2>
-        <div>
-          <div className="steps">
-            {steps.map(([name], i) => (
-              <button key={name} aria-pressed={i === active} onClick={() => setActive(i)}>{i + 1}. {name}</button>
-            ))}
-          </div>
-          <p key={active} className="step-text" aria-live="polite">{steps[active][1]}</p>
-        </div>
-      </section>
-    </>
   )
 }

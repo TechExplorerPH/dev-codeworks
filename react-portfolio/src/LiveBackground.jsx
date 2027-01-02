@@ -14,7 +14,7 @@ export default function LiveBackground() {
     const draw = (time) => {
       const theme = document.documentElement.dataset.theme
       const light = theme ? theme === 'light' : !window.matchMedia('(prefers-color-scheme: dark)').matches
-      const rgb = light ? '11,92,171' : '114,183,245'
+      const rgb = '30,144,255' // dodger blue
       const line = (a, x1, y1, x2, y2) => {
         ctx.strokeStyle = `rgba(${rgb},${a})`
         ctx.beginPath()

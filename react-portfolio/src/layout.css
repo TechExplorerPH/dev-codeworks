@@ -1,0 +1,47 @@
+/* Page layout. Dodger blue is the primary color in both light and dark mode. */
+html:root, html:root[data-theme='light'], html:root[data-theme='dark'] { --accent: #1e90ff; }
+
+nav { align-items: center; flex-wrap: wrap; }
+nav span { justify-content: center; }
+.logo b { color: var(--accent); margin-right: 0.35rem; }
+.button.connect { padding: 0.35rem 1.1rem; flex-shrink: 0; }
+
+header { max-width: 40rem; }
+h1 { white-space: normal; font-size: clamp(2.8rem, 10vw, 5.5rem); }
+h1 em { font-style: normal; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.scroll-hint { margin-top: 2rem; text-decoration: none; font-size: 0.9rem; }
+
+.eyebrow { margin: 0; color: var(--accent); font: 500 0.85rem ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2rem; }
+.sub { margin: 2.5rem 0 1rem; }
+.tabs { margin-bottom: 1.5rem; }
+.tag { display: inline-block; margin-bottom: 0.5rem; padding: 0 0.6rem; border: 1px solid var(--accent); border-radius: 2rem; font-size: 0.75rem; color: var(--accent); }
+
+.chips-list, .toolbox { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips-list li { padding: 0.2rem 0.8rem; border: 1px solid var(--line); border-radius: 2rem; font-size: 0.9rem; }
+section .stats { margin: 2rem 0; background: none; }
+.toolbox { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.toolbox li { padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; }
+.toolbox li:hover { border-color: var(--accent); }
+.toolbox span { display: block; font-size: 0.8rem; }
+
+.job { border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
+.job summary { cursor: pointer; }
+.job summary span { display: block; font-size: 0.9rem; }
+
+.text-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.text-links a { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; font-weight: 500; }
+.text-links img { width: 20px; height: 20px; margin: 0 !important; }
+
+.contact-form { display: grid; gap: 0.9rem; align-content: start; }
+.contact-form label { display: grid; gap: 0.3rem; font-weight: 500; }
+.contact-form input, .contact-form select, .contact-form textarea { font: inherit; width: 100%; padding: 0.55rem 0.8rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.contact-form :is(input, select, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.contact-form button { font: inherit; cursor: pointer; justify-self: start; }
+.contact-form p { white-space: pre-line; overflow-wrap: anywhere; }
+
+footer { text-align: center; padding: 3rem 1.25rem 6rem; border-top: 1px solid var(--line); background: var(--glass); }
+footer .text-links { justify-content: center; }
+main { padding-bottom: 2rem; }
+@media (max-width: 600px) { .button.connect { display: none; } nav { row-gap: 0.2rem; } }
