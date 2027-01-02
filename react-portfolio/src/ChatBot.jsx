@@ -3,6 +3,7 @@ import { reply, opening, start } from './reply.js'
 import { AI_URL, askAI } from './ai.js'
 import './chat.css'
 import './grey.css'
+import Robot from './Robot.jsx'
 
 // Left empty so no address is public. Fill it in to pre-address drafts to John.
 const JOHN_EMAIL = ''
@@ -40,6 +41,7 @@ export default function ChatBot() {
     { ...opening, text: 'Hi! Ask me about John’s work and skills, or I can help you write him an email.' },
   ])
   const [suggestions, setSuggestions] = useState(start)
+  const [reaction, setReaction] = useState('')
   const topic = useRef(null)
   const log = useRef(null)
   const input = useRef(null)
@@ -64,6 +66,15 @@ export default function ChatBot() {
     return () => window.removeEventListener('ask-email', draft)
   })
 
+  // The robot talks for a while after each reply, or cheers after a thank-you.
+  useEffect(() => {
+    if (!reaction) return
+    const timer = setTimeout(() => setReaction(''), reaction === 'happy' ? 2600 : 3000)
+    return () => clearTimeout(timer)
+  }, [reaction, messages])
+
+  const mood = typing ? 'think' : reaction || (text ? 'listen' : 'idle')
+
   const ask = async (question) => {
     if (!question.trim() || typing) return
     const answer = reply(question, topic.current)
@@ -83,6 +94,7 @@ export default function ChatBot() {
     topic.current = answer.topic || topic.current
     setMessages((m) => [...m, { me: false, text: result.text, link: result.link }])
     setSuggestions(answer.next)
+    setReaction(/\b(thanks?|thank you|salamat|galing|nice|cute|love)\b/i.test(question) ? 'happy' : 'talk')
     setTyping(false)
   }
 
@@ -91,7 +103,7 @@ export default function ChatBot() {
       {open && (
         <div className="chat-box" role="dialog" aria-label="Ask about John">
           <div className="chat-head">
-            <span className="avatar" aria-hidden="true">AI</span>
+            <Robot mood={mood} size={58} />
             <div><strong>John’s assistant</strong><small>AI replies can be wrong</small></div>
             <button aria-label="Close chat" onClick={() => setOpen(false)}>✕</button>
           </div>
@@ -120,7 +132,10 @@ export default function ChatBot() {
         </div>
       )}
       {!open && (
-        <button className="chat-toggle" aria-expanded="false" onClick={() => setOpen(true)}>💬 Ask about me</button>
+        <button className="chat-toggle" aria-label="Chat with John’s assistant" aria-expanded="false" onClick={() => { setOpen(true); setReaction('happy') }}>
+          <span className="bubble" aria-hidden="true">Hi! Ask me 👋</span>
+          <Robot size={110} />
+        </button>
       )}
     </div>
   )
